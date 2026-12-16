@@ -111,3 +111,23 @@
 MIT License - **hwdemtv** 荣誉出品。
 
 
+
+---
+
+## 本项目在此分支上的改动（Loomy fork）
+
+**上游**：[hwdemtv/hw-license-center](https://github.com/hwdemtv/hw-license-center) · **许可证**：MIT（见 LICENSE，保留原作者版权声明）
+
+改动清单：
+
+| 文件 | 改动 |
+|---|---|
+| `Dockerfile` | 新增根目录 Dockerfile（Node 20 双阶段构建，产物 `dist/server.cjs`） |
+| `package.json` | `build:node` 改输出 `.cjs`；`better-sqlite3` 标记 external |
+| `src/server.node.ts` | 首启自动建表 + 增量迁移（原生 Node 模式原本不初始化数据库） |
+| `src/routes/ext.ts` | **新增**：心跳与单机 200 窗口上限、IP 网段变动风控、审计哈希链、CSV 导出、解锁/换绑 |
+| `src/app.ts` | 挂载上述扩展路由 |
+
+部署：Railway（镜像 `ghcr.io/xiaozhu0126/hw-license-center:latest`），数据落 `/data/db.sqlite`。
+
+> `ADMIN_SECRET` / `JWT_SECRET` 只通过环境变量注入，不保存在仓库。
