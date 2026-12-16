@@ -16,6 +16,5 @@ COPY --from=builder /app/src/static ./src/static
 ENV NODE_ENV=production
 ENV PORT=3000
 ENV DATABASE_PATH=/data/db.sqlite
-VOLUME ["/data"]
 EXPOSE 3000
 CMD ["node", "dist/server.js"]
