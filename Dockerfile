@@ -17,4 +17,4 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV DATABASE_PATH=/data/db.sqlite
 EXPOSE 3000
-CMD ["node", "dist/server.js"]
+CMD ["node", "dist/server.cjs"]
