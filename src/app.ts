@@ -8,6 +8,7 @@ import publicRoutes from './routes/public';
 import adminRoutes from './routes/admin';
 import webhookRoutes from './routes/webhook';
 import aiProxyRoutes from './routes/ai_proxy';
+import { clientExt, adminExt } from './routes/ext';
 import { adminHtml } from './static/adminHtml';
 import { portalHtml } from './static/portalHtml';
 
@@ -175,6 +176,8 @@ app.use('/api/v1/auth/webhook/*', rateLimiter({ max: 20, window: 60 }));
 // 先挂载更具体的 Webhook 路径，防止被通用的 /api/v1/auth 遮蔽
 app.route('/api/v1/auth/webhook', webhookRoutes);
 app.route('/api/v1/auth', publicRoutes);
+// [Loomy 扩展] 心跳 / 窗口上限 / IP 风控
+app.route('/api/v1/auth', clientExt);
 
 // 挂载管理员接口全局拦截器
 // 管理后台接口：限流 60 秒 100 次，防并发扫描
@@ -183,6 +186,8 @@ app.use('/api/v1/auth/admin/*', adminAuthMiddleware);
 
 // 挂载后台所有 CRUD 管理接口
 app.route('/api/v1/auth/admin', adminRoutes);
+// [Loomy 扩展] CSV 导出 / 审计链 / 解锁
+app.route('/api/v1/auth/admin', adminExt);
 
 // AI 代理网关：限流 60 秒 10 次（防刷 AI 额度）
 app.use('/api/v1/ai/*', rateLimiter({ max: 10, window: 60 }));
